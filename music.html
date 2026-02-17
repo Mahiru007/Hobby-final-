@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Favorite Hobby — Listening to Mili</title>
+
+  <!-- Same fonts as your other pages -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gebura.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-overlay" aria-hidden="true"></div>
+    <div class="header-sparks" aria-hidden="true">
+      <span class="spark" style="--x:12%;--d:0s;"></span>
+      <span class="spark" style="--x:38%;--d:1.2s;"></span>
+      <span class="spark" style="--x:63%;--d:0.6s;"></span>
+      <span class="spark" style="--x:82%;--d:1.8s;"></span>
+    </div>
+
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Gebura-style crest -->
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="geburaGrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff5522"/>
+              <stop offset="1" stop-color="#ffcf62"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="6" width="42" height="36" rx="4" fill="#1a0c0c"/>
+          <rect x="6" y="9" width="36" height="30" rx="2"
+                fill="url(#geburaGrad)" opacity="0.85"/>
+          <path d="M10 26h28" stroke="#1a0c0c" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 18h12" stroke="#1a0c0c" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div>
+          <h1 class="site-title">My Favorite Hobby — Listening to Mili</h1>
+          <p class="site-subtitle">Songs that keep me fighting</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <a class="btn mini" href="menu.html">← Back to Menu</a>
+        <a class="btn mini" href="index.html">← Games Page</a>
+        <a class="btn mini" href="drawing.html">Drawing Page →</a>
+      </div>
+    </div>
+
+    <!-- bottom bar, like a Gebura arena edge -->
+    <div class="header-bar" aria-hidden="true">
+      <div class="bar-line"></div>
+      <div class="bar-stripes"></div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- INTRO -->
+    <section class="card intro" aria-labelledby="why-music">
+      <h2 id="why-music" class="geb-heading">Why I Love Mili’s Music</h2>
+      <p>
+        Mili’s songs feel like stories. The vocals, lyrics, and instruments all
+        mix together to create a strange, beautiful world. Their music can be
+        cute, creepy, calm, or intense, but it always has a unique style that I
+        don’t hear from other artists.
+      </p>
+      <p>
+        I listen to Mili when I study, play games, or just sit and think.
+        Their songs make normal days feel more dramatic, like I’m in my own
+        anime or game cutscene.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Favorite Artist</span>
+          <span class="stat-value">Mili</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Songs I Like</span>
+          <span class="stat-value">Many</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best Time to Listen</span>
+          <span class="stat-value">Night </span>
+        </div>
+      </div>
+
+      <!-- equalizer visual -->
+      <div class="equalizer" aria-hidden="true">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+        <span class="bar b4"></span>
+        <span class="bar b5"></span>
+      </div>
+    </section>
+
+    <!-- FAVORITE TYPES OF MILI SONGS -->
+    <section class="card" aria-labelledby="mili-types">
+      <h2 id="mili-types" class="geb-heading">Different Sides of Mili</h2>
+
+      <div class="genre-grid">
+        <article class="genre-card">
+          <h3>Fast & Intense</h3>
+          <p>
+            These songs feel like boss battles. The rhythm is fast and the
+            instruments hit hard, but the melodies are still beautiful.
+          </p>
+          <ul class="chips">
+            <li class="chip">High energy</li>
+            <li class="chip">Powerful</li>
+            <li class="chip">Hype</li>
+          </ul>
+        </article>
+
+        <article class="genre-card">
+          <h3>Soft & Dreamy</h3>
+          <p>
+            Gentle songs that are perfect for studying or relaxing. Even when
+            they are calm, they still have a mysterious feeling.
+          </p>
+          <ul class="chips">
+            <li class="chip">Calm</li>
+            <li class="chip">Warm</li>
+            <li class="chip">Emotional</li>
+          </ul>
+        </article>
+
+        <article class="genre-card">
+          <h3>Weird & Story-like</h3>
+          <p>
+            Some tracks sound like fairy tales or horror stories. The lyrics and
+            sounds make me imagine strange scenes and characters.
+          </p>
+          <ul class="chips">
+            <li class="chip">Fantasy</li>
+            <li class="chip">Dark</li>
+            <li class="chip">Unique</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAVORITE SONGS LIST -->
+    <section class="card" aria-labelledby="fav-songs">
+      <h2 id="fav-songs" class="geb-heading">My Top 5 Mili Songs</h2>
+      <p class="small">
+        These are the songs I always come back to. Each one has a different mood,
+        but they all feel like their own little story.
+      </p>
+
+      <ol class="song-list">
+        <li>
+          <span class="song-title">Saikai</span>
+          <span class="song-note">
+            A bittersweet, emotional track. Calm at first, but it slowly grows
+            into something powerful.
+          </span>
+        </li>
+        <li>
+          <span class="song-title">Children of the City</span>
+          <span class="song-note">
+            Feels like walking through a neon city at night. Catchy but also a
+            little sad, with a strong rhythm.
+          </span>
+        </li>
+        <li>
+          <span class="song-title">String Theocracy</span>
+          <span class="song-note">
+            Fast and dramatic, like a boss fight. The rhythm and strings make it
+            feel intense and epic.
+          </span>
+        </li>
+        <li>
+          <span class="song-title">Iron Lotus</span>
+          <span class="song-note">
+            A cool mix of strength and elegance. It sounds like a battle where
+            every move is planned.
+          </span>
+        </li>
+        <li>
+          <span class="song-title">Gone Angels</span>
+          <span class="song-note">
+            Dark and mysterious, with a sad atmosphere. It feels like walking
+            through the ruins of an old story.
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PLAYLIST / ALBUM GALLERY -->
+    <section class="card" aria-labelledby="playlist">
+      <h2 id="playlist" class="geb-heading">Mili songs</h2>
+      <p class="small">
+       
+      </p>
+
+      <div class="album-grid">
+        <figure class="album">
+          <div class="album-cover" >
+          <img src="string.jfif" alt="Cover art for Saikai by Mili">
+        </div>
+          <figcaption>String Theocracy</figcaption>
+        </figure>
+
+        <figure class="album">
+            <div class="album-cover">
+              <img src="yan.jpg" alt="Cover art for Children of the City by Mili">
+            </div>
+            <figcaption>Children of the City</figcaption>
+          </figure>
+
+          <figure class="album">
+            <div class="album-cover">
+              <img src="roland.jpg" alt="Cover art for String Theocracy by Mili">
+            </div>
+            <figcaption>Gone angel</figcaption>
+          </figure>
+        </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-note">Krittaphop Prapichit - M.3/4 - No.1</p>
+    </div>
+  </footer>
+</body>
+</html>

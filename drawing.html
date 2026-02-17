@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drawing — My Favourite Hobby</title>
+  <meta name="description" content="My personal page about drawing: why it matters to me and a favourite artwork." />
+  <style>
+   :root{
+ 
+  --bg-1: #05080a;
+  --bg-2: #091311;
+  --card: #0b1512;
+  --text: #f5fff7;
+  --muted: #c3d5c8;
+  --accent: #8fbf5d;
+  --accent-soft: #304534;
+  --shadow-1: 0 18px 55px rgba(0,0,0,0.92);
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+/* Dark overlay + vignette so text stays readable */
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  padding-bottom:3rem;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Background image (LoR scene) */
+/* LoR scene background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    url(netzach.jfif) center center / cover no-repeat;
+  /* make image much brighter and clearer */
+  filter:brightness(0.85) saturate(1.1) blur(0.4px);
+  transform:scale(1.02);
+  z-index:-2;
+}
+
+/* Lighter overlay + vignette */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 0, rgba(0,0,0,0.35), transparent 60%),
+    radial-gradient(circle at 0 100%, rgba(0,0,0,0.45), transparent 65%),
+    radial-gradient(circle at 100% 100%, rgba(0,0,0,0.45), transparent 65%),
+    rgba(0,0,0,0.25); /* was 0.7, this is much lighter */
+  box-shadow:inset 0 0 90px rgba(0,0,0,0.8);
+  z-index:-1;
+}
+
+    .brand{display:flex;gap:1rem;align-items:center}
+
+    .logo{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 45% 0, rgba(148,163,184,0.25), transparent 65%),
+        conic-gradient(from 210deg,#0f1712,#18231b,#0f1712);
+      display:grid;
+      place-items:center;
+      color:#e5f4e6;
+      font-weight:700;
+      font-size:0.9rem;
+      box-shadow:0 0 14px rgba(0,0,0,1);
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(39,78,52,0.85);
+    }
+
+    .logo::before{
+      content:"";
+      position:absolute;
+      inset:8px;
+      border-radius:50%;
+      border:1px solid rgba(8,13,9,0.95);
+    }
+
+    .logo::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at 0 0,rgba(255,255,255,0.2),transparent 60%);
+      mix-blend-mode:soft-light;
+      pointer-events:none;
+      opacity:0.7;
+    }
+
+    h1{
+      font-family:"Georgia","Times New Roman",serif;
+      font-size:1rem;
+      margin:0 0 .15rem 0;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:#e9f6e8;
+    }
+
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      font-size:0.82rem;
+    }
+
+    main{
+      max-width:1100px;
+      margin:0 auto;
+      padding:0 1.25rem;
+      display:grid;
+      gap:1.25rem;
+      grid-template-columns: 1.4fr 1fr;
+      align-items:start;
+    }
+
+    .card{
+      background:
+        radial-gradient(circle at 0 0, rgba(32,69,46,0.25), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(30,60,40,0.18), transparent 60%),
+        var(--card);
+      border-radius:0;
+      padding:1.4rem 1.3rem;
+      box-shadow:var(--shadow-1);
+      border:1px solid rgba(25,49,33,0.9);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:6px;
+      border:1px solid rgba(4,8,6,0.98);
+      opacity:0.9;
+      pointer-events:none;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      width:36px;
+      height:1px;
+      top:10px;
+      right:18px;
+      background:linear-gradient(90deg,rgba(95,143,65,0.75),rgba(140,167,102,0.6));
+      opacity:0.65;
+    }
+
+    /* Hero – Netzach-style dossier */
+    .hero{
+      position:relative;
+      padding:1.7rem 1.6rem 1.5rem;
+      background:
+        radial-gradient(circle at 10% 0, rgba(26,64,42,0.6), transparent 65%),
+        radial-gradient(circle at 90% 100%, rgba(35,70,45,0.4), transparent 65%),
+        #05090a;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(to right, rgba(18,39,27,0.32) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18,39,27,0.26) 1px, transparent 1px);
+      background-size:32px 32px;
+      opacity:0.25;
+      mix-blend-mode:soft-light;
+      pointer-events:none;
+    }
+
+    .hero::after{
+      content:"Floor of Art";
+      position:absolute;
+      top:0.75rem;
+      right:1.5rem;
+      font-size:0.6rem;
+      letter-spacing:0.22em;
+      text-transform:uppercase;
+      color:rgba(166,191,130,0.75);
+    }
+
+    .hero > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-row{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+    }
+
+    .avatar{
+      width:84px;
+      height:84px;
+      border-radius:18px;
+      background:radial-gradient(circle at 40% 0,#05090c,#020405);
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color:#ddeee0;
+      box-shadow:0 0 16px rgba(10,23,17,0.9);
+      border:1px solid rgba(39,78,52,0.9);
+      font-size:1.4rem;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .avatar::before{
+      content:"";
+      position:absolute;
+      inset:11px;
+      border-radius:14px;
+      border:1px solid rgba(48,84,55,0.85);
+    }
+
+    .muted{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:.7rem;
+    }
+
+    h2{
+      margin:.15rem 0 .45rem 0;
+      font-size:0.9rem;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+      color:#dce9d7;
+    }
+
+    .hero h2{
+      text-transform:none;
+      letter-spacing:0.02em;
+      font-size:1rem;
+      color:#e4f2e4;
+    }
+
+    /* Lists */
+    ul{
+      margin:0.2rem 0 0;
+      padding-left:1.2rem;
+    }
+
+    .materials{
+      list-style:none;
+      padding-left:0;
+      margin-top:0.3rem;
+      display:grid;
+      gap:.3rem;
+    }
+    .materials li{
+      position:relative;
+      padding-left:1.4rem;
+      font-size:.9rem;
+    }
+    .materials li::before{
+      position:absolute;
+      left:0;
+      top:0;
+      font-size:0.85rem;
+      color:var(--accent);
+    }
+    .materials li:nth-child(1)::before{content:"◆";}
+    .materials li:nth-child(2)::before{content:"◇";}
+    .materials li:nth-child(3)::before{content:"◆";}
+    .materials li:nth-child(4)::before{content:"◇";}
+
+    /* Buttons – muted green badges */
+    .btn{
+  background:
+    linear-gradient(90deg,#18251e,#121c16);
+  color: var(--text);
+  padding:.42rem .9rem;
+  border-radius:999px;
+  border:1px solid rgba(39,78,52,0.9);
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:0 0 10px rgba(0,0,0,0.85);
+  display:inline-flex;
+  gap:.5rem;
+  align-items:center;
+  font-size:.74rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  position:relative;
+  overflow:hidden;
+  text-decoration:none;
+}
+    .btn::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 0 0,rgba(255,255,255,0.25),transparent 55%);
+      mix-blend-mode:soft-light;
+      opacity:0;
+      transition: opacity .18s ease;
+    }
+    .btn:hover::after{
+      opacity:0.65;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--muted);
+      box-shadow:none;
+      border:1px solid rgba(39,78,52,0.9);
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      font-weight:500;
+    }
+    .btn.ghost:hover{
+      color:#e4f2e4;
+      border-color:var(--accent);
+      box-shadow:0 0 10px rgba(10,23,17,0.9);
+    }
+
+    .sidebar .card + .card{
+      margin-top:1.1rem;
+    }
+
+    /* Artwork card – archive window */
+    .artwork{
+      margin:0;
+    }
+
+    .artwork-card::after{
+      content:"";
+      position:absolute;
+      width:22px;
+      height:1px;
+      top:10px;
+      left:18px;
+      background:linear-gradient(90deg,rgba(95,143,65,0.75),transparent);
+      opacity:0.65;
+    }
+
+    .artwork-frame{
+      position:relative;
+      padding:9px;
+      border-radius:0;
+      background:
+        radial-gradient(circle at 0 0, rgba(19,40,25,0.6), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(18,36,23,0.5), transparent 55%),
+        #05090a;
+      box-shadow:0 0 24px rgba(0,0,0,1);
+      border:1px solid rgba(32,60,38,0.95);
+      overflow:hidden;
+    }
+
+    .artwork-frame::before{
+      content:"";
+      position:absolute;
+      inset:6px;
+      border:1px solid rgba(167,189,154,0.15);
+      pointer-events:none;
+    }
+
+    .artwork-frame::after{
+      content:"Artwork Record";
+      position:absolute;
+      top:8px;
+      left:14px;
+      font-size:0.56rem;
+      letter-spacing:0.22em;
+      text-transform:uppercase;
+      color:rgba(167,189,154,0.8);
+    }
+
+    #GOJO{
+      display:block;
+      width:100%;
+      border-radius:4px;
+      height:auto;
+      object-fit:cover;
+      filter:saturate(0.95) brightness(0.9);
+    }
+
+    .artwork-caption{
+      margin-top:.7rem;
+      font-size:.86rem;
+    }
+    .artwork-title{
+      font-weight:600;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      color:#d6e4d0;
+    }
+    .artwork-note{
+      display:block;
+      font-size:.82rem;
+      margin-top:.2rem;
+      color:var(--muted);
+    }
+
+    footer{
+      max-width:1100px;
+      margin:2rem auto 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:.86rem;
+      padding:0 1.25rem;
+      position:relative;
+    }
+    footer::before{
+      content:"";
+      position:absolute;
+      left:15%;
+      right:15%;
+      top:-0.4rem;
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(39,78,52,0.9),transparent);
+    }
+
+    /* Responsive */
+    @media (max-width:1100px){
+      main{grid-template-columns:1fr}
+    }
+
+    @media (max-width:560px){
+      .avatar{display:none}
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">DR</div>
+      <div>
+        <h1>Drawing — My Favourite Hobby</h1>
+        <p class="lead"></p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;">
+      <a class="btn ghost" href="menu.html" style="text-decoration:none">Home page</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Game page</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero" aria-labelledby="about-heading">
+      <div class="hero-row">
+        <div class="avatar" aria-hidden="true">✏</div>
+        <div>
+          <h2 id="about-heading">Why drawing matters to me</h2>
+          <p class="muted">
+            Drawing matters to me because it helps me express myself, relax my mind,
+            and show who I am. It lets me share ideas and feelings in my own way,
+            and it makes me feel calm and happy when I see them on the page.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.1rem">
+        <div class="section-title">
+          <h2>How long have I been drawing?</h2>
+        </div>
+        <ul>
+          <li class="muted">
+            I have loved drawing since I was 7 years old. It helps me show my ideas
+            and feelings in a simple way, even when words are hard to use. It feels
+            relaxing, and I enjoy turning my imagination into something real.
+          </li>
+        </ul>
+      </div>
+
+      <div style="margin-top:1.1rem">
+        <div class="section-title">
+          <h2>Materials I use</h2>
+          <span class="muted">Simple and reliable</span>
+        </div>
+        <ul class="materials">
+          <li>Pencil</li>
+          <li>Eraser</li>
+          <li>Sketchbook</li>
+          <li>Colors</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card artwork-card">
+        <div class="section-title">
+          <h2 id="gallery">My favourite drawing</h2>
+          <span class="muted"></span>
+        </div>
+
+        <figure class="artwork">
+          <div class="artwork-frame">
+            <img src="drawing.jfif" id="GOJO" alt="Gojo drawing in my sketchbook">
+          </div>
+          <figcaption class="artwork-caption">
+            <span class="artwork-title">Gojo</span>
+            <span class="artwork-note">
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p style="margin:0;">
+      
+    </p>
+  </footer>
+</body>
+</html>

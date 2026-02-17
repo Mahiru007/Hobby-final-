@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+th, td {
+    border: 1px solid #006c70;
+    padding: 12px;
+    text-align: left;
+}
+th {
+    background-color: #9e9b9b;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #f53b3b;
+}
+</style>
+</head>
+<body>
+
+<h2>My Class Schedule</h2>
+<table>
+    <tr>
+        <th>Items</th>
+        <th>Likes</th>
+        <th>Dislikes</th>
+    </tr>
+    <tr>
+        <td>Food</td>
+        <td>tom yum kung</td>
+        <td>veggie stir fry</td>
+
+
+    </tr>
+    <tr>
+        <td>Football team</td>
+        <td>Liverpool</td>
+        <td>Man U</td>
+    </tr>
+    <tr>
+        <td>Subject</td>
+        <td>Math</td>
+        <td>History</td>
+
+
+    </tr>
+    <tr>
+        <td>Snacks</td>
+        <td>pringles</td>
+        <td>fish stick</td>
+
+
+    </tr>
+    <tr>
+        <td>Fruits</td>
+        <td>Apples</td>
+        <td>Pomelo</td>
+
+
+    </tr>
+</table>
+
+</body>
+</html>

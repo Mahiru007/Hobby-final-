@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Favorite Hobby — Playing Games</title>
+
+  <!-- Fonts: luxury heading + clean UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-decor" aria-hidden="true"></div>
+
+    <!-- animated particle layer -->
+    <div class="header-particles" aria-hidden="true">
+      <span class="p" style="--x:6%; --y:18%; --s:1.2; --d:0s;"></span>
+      <span class="p" style="--x:28%; --y:8%; --s:0.9; --d:1.2s;"></span>
+      <span class="p" style="--x:48%; --y:20%; --s:1.6; --d:0.6s;"></span>
+      <span class="p" style="--x:74%; --y:12%; --s:1.1; --d:1.8s;"></span>
+      <span class="p" style="--x:88%; --y:30%; --s:0.8; --d:0.3s;"></span>
+    </div>
+
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- luxury crest -->
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffd88a"/>
+              <stop offset="1" stop-color="#d4af37"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="6" width="42" height="36" rx="6" fill="url(#lg)"/>
+          <g stroke="#071023" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+            <path d="M14 16c4 0 6-4 10-4s6 4 10 4" fill="none"/>
+            <path d="M16 28c6 2 10 2 16 0" fill="none"/>
+          </g>
+        </svg>
+
+        <div>
+          <h1 class="site-title">My Favorite Hobby — Playing Games</h1>
+          <p class="site-subtitle">Colorful, cozy, and competitive — the games I love to play.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="theme-toggle" class="btn mini" aria-pressed="false" title="Switch theme">Switch Theme</button>
+      </div>
+    </div>
+
+    <!-- decorative wave -->
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C240,120 480,0 720,40 C960,80 1200,0 1440,40 L1440 120 L0 120 Z" fill="rgba(255,255,255,0.06)"/>
+    </svg>
+  </header>
+
+  <main class="container" id="main">
+    <section class="intro card reveal" aria-labelledby="why-title">
+      <h2 id="why-title" class="lux-heading">Why I Love Playing Games</h2>
+      <p>
+        Playing games is more than a pastime — it's how I relax, sharpen my problem-solving, and hang out with friends.
+        Whether I'm tackling a brutal boss, decorating an island, or coordinating a tactical push, each moment brings
+        a different kind of joy.
+      </p>
+
+      <div class="quick-stats">
+        <div class="stat" data-target="3">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Top Games</span>
+        </div>
+        <div class="stat" data-target="200">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Hours Played</span>
+        </div>
+        <div class="stat" data-target="6">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Friends I Play With</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="favorites card reveal" aria-labelledby="favorites-title">
+      <h2 id="favorites-title" class="lux-heading">My Top 3 Favorite Games</h2>
+
+      <ul class="game-list">
+        <li class="game-item">
+          <div class="game-left">
+            <img src="sekiro.jfif" alt="Sekiro cover" class="game-thumb" data-tilt>
+          </div>
+          <div class="game-body">
+            <h3>Sekiro: Shadows Die Twice <span class="badge pulse">Hardcore</span></h3>
+            <p>Brutal, precise combat and incredible atmosphere. I learned timings and patience — beating it felt legendary.</p>
+            <div class="tags">
+              <span class="tag shimmer">Action</span>
+              <span class="tag shimmer">Adventure</span>
+              <span class="tag shimmer">Single-player</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="game-item">
+          <div class="game-left">
+            <img src="animalcrossing.avif" alt="Animal Crossing cover" class="game-thumb" data-tilt>
+          </div>
+          <div class="game-body">
+            <h3>Animal Crossing <span class="badge relax pulse-slow">Relax</span></h3>
+            <p>A cozy, gentle life-sim — farming, decorating, and chatting with cute villagers helps me recharge.</p>
+            <div class="tags">
+              <span class="tag shimmer">Relaxing</span>
+              <span class="tag shimmer">Creative</span>
+              <span class="tag shimmer">Casual</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="game-item">
+          <div class="game-left">
+            <img src="R6.avif" alt="R6" class="game-thumb" data-tilt>
+          </div>
+          <div class="game-body">
+            <h3>Rainbow Six Siege <span class="badge co-op pulse">Team</span></h3>
+            <p>A tactical shooter where coordination matters. Playing with friends is where the matches become memorable.</p>
+            <div class="tags">
+              <span class="tag shimmer">Tactical</span>
+              <span class="tag shimmer">Multiplayer</span>
+              <span class="tag shimmer">Competitive</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="gallery card reveal" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="lux-heading">Gallery</h2>
+      <p class="gallery-note">Tap or click an image to view it larger — double-click for a celebration ✨</p>
+
+      <div class="grid" id="gallery">
+        <figure class="thumb" tabindex="0" data-index="0">
+          <img src="sekiro.jfif" alt="Sekiro: Shadows Die Twice screenshot" data-full="sekiro.jfif" data-tilt>
+          <figcaption>Sekiro: Shadows Die Twice</figcaption>
+        </figure>
+
+        <figure class="thumb" tabindex="0" data-index="1">
+          <img src="animalcrossing.avif" alt="Animal Crossing screenshot" data-full="animalcrossing.avif" data-tilt>
+          <figcaption>Animal Crossing</figcaption>
+        </figure>
+
+        <figure class="thumb" tabindex="0" data-index="2">
+          <img src="R6.avif" alt="R6" data-full="R6.avif" data-tilt>
+          <figcaption>Rainbow Six Siege</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-note">Krittaphop Prapichit • M.3/4 • No.1</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal (image-only) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image view">✕</button>
+    <div class="lightbox-content" role="document">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- confetti container (dynamic children created by JS) -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+<script>
+  // Theme toggle: cycles between three palettes (candy, ocean, lux)
+  (function () {
+    const toggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const themes = ['candy','ocean','lux'];
+    let i = 0;
+
+    function applyTheme(idx) {
+      body.dataset.theme = themes[idx];
+      toggle.setAttribute('aria-pressed', String(idx === 1));
+      toggle.classList.add('ripple');
+      setTimeout(() => toggle.classList.remove('ripple'), 350);
+      if (themes[idx] === 'lux') toggle.classList.add('gold-focus');
+      else toggle.classList.remove('gold-focus');
+    }
+
+    toggle.addEventListener('click', function (e) {
+      i = (i + 1) % themes.length;
+      applyTheme(i);
+    });
+
+    // set initial (start on lux for a luxe look)
+    applyTheme(2);
+  })();
+
+  // Simple accessible lightbox for images only
+  (function () {
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCaption = document.getElementById('lightbox-caption');
+    const lbClose = document.getElementById('lightbox-close');
+
+    function openLightbox(src, alt, caption) {
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lbCaption.textContent = caption || '';
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightbox.classList.add('open');
+      lbClose.focus();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightbox.classList.remove('open');
+      setTimeout(() => { lbImg.src = ''; }, 260);
+      document.body.style.overflow = '';
+    }
+
+    gallery.addEventListener('click', function (e) {
+      const img = e.target.closest('img');
+      if (!img) return;
+      const full = img.dataset.full || img.src;
+      const alt = img.alt || '';
+      const caption = img.closest('figure')?.querySelector('figcaption')?.textContent || '';
+      openLightbox(full, alt, caption);
+    });
+
+    gallery.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const fig = e.target.closest('figure');
+        if (!fig) return;
+        const img = fig.querySelector('img');
+        const full = img.dataset.full || img.src;
+        const caption = fig.querySelector('figcaption')?.textContent || '';
+        openLightbox(full, img.alt || '', caption);
+        e.preventDefault();
+      }
+    });
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox || e.target === lbClose) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  })();
+
+  // IntersectionObserver for scroll reveal, stat count-up, and staggered entrance
+  (function () {
+    const revealEls = document.querySelectorAll('.reveal');
+    const cards = document.querySelectorAll('.game-item');
+    const thumbs = document.querySelectorAll('.thumb');
+
+    const options = { root: null, rootMargin: '0px', threshold: 0.12 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+
+          // stats count up once when intro reveals
+          if (entry.target.classList.contains('intro')) {
+            const stats = entry.target.querySelectorAll('.stat');
+            stats.forEach((stat, idx) => {
+              const target = +stat.getAttribute('data-target') || 0;
+              const el = stat.querySelector('.stat-num');
+              const duration = 900 + idx * 200;
+              const startTime = performance.now();
+              function step(now) {
+                const t = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.floor(eased * target);
+                if (t < 1) requestAnimationFrame(step);
+                else el.textContent = target;
+              }
+              requestAnimationFrame(step);
+            });
+          }
+
+          // staggered reveal for game items and thumbs
+          if (entry.target.classList.contains('favorites') || entry.target.classList.contains('gallery') || entry.target.classList.contains('reveal')) {
+            const items = entry.target.querySelectorAll('.game-item, .thumb');
+            items.forEach((it, i) => {
+              setTimeout(() => it.classList.add('in-view'), i * 90);
+            });
+          }
+
+          observer.unobserve(entry.target);
+        }
+      });
+    }, options);
+
+    revealEls.forEach(el => observer.observe(el));
+    cards.forEach(c => observer.observe(c));
+    thumbs.forEach(t => observer.observe(t));
+  })();
+
+  // 3D tilt effect for elements with [data-tilt]
+  (function () {
+    const tiltEls = document.querySelectorAll('[data-tilt]');
+    tiltEls.forEach(el => {
+      const parent = el.closest('.thumb') || el.closest('.game-left') || el;
+      if (!parent) return;
+      parent.addEventListener('mousemove', (e) => {
+        const rect = parent.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const tx = (x - 0.5) * 10; // rotateY
+        const ty = (y - 0.5) * -8; // rotateX
+        el.style.transform = `perspective(700px) rotateY(${tx}deg) rotateX(${ty}deg) scale(1.02)`;
+      });
+      parent.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+  })();
+
+  // Confetti burst on double-click of gallery thumb (golden when lux theme active)
+  (function () {
+    const gallery = document.getElementById('gallery');
+    const container = document.getElementById('confetti-container');
+
+    function createConfetti(x, y, count = 22, colors = null) {
+      const defaultColors = colors || ['#FF6EC7','#6EE7B7','#60A5FA','#F59E0B','#A78BFA','#FB7185'];
+      const rect = container.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        const size = 6 + Math.random() * 10;
+        el.style.width = size + 'px';
+        el.style.height = (size * (Math.random() * 0.6 + 0.6)) + 'px';
+        el.style.left = (x - rect.left + (Math.random() - 0.5) * 60) + 'px';
+        el.style.top = (y - rect.top + (Math.random() - 0.5) * 30) + 'px';
+        el.style.background = defaultColors[Math.floor(Math.random() * defaultColors.length)];
+        el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        el.style.opacity = String(0.9 - Math.random() * 0.4);
+        container.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    gallery.addEventListener('dblclick', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const isLux = document.body.dataset.theme === 'lux';
+      const goldPalette = ['#D4AF37', '#FFD700', '#F5D38E', '#C9A04A'];
+      createConfetti(x, y, 28, isLux ? goldPalette : null);
+    });
+  })();
+
+  // small header parallax on scroll
+  (function () {
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY;
+      header.style.transform = `translateY(${Math.min(s * -0.05, 0)}px)`;
+    }, { passive: true });
+  })();
+
+  // Respect prefers-reduced-motion: remove animations where necessary
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) {
+      document.documentElement.classList.add('reduce-motion');
+    }
+  })();
+</script>
+</body>
+</html>

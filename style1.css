@@ -1,0 +1,71 @@
+:root{
+    --bg:#071023;
+    --card:#0f1724;
+    --muted:#9aa6bf;
+    --accent:#d4af37;
+    --accent-2:#ffd88a;
+    --glass: rgba(255,255,255,0.03);
+    --radius:12px;
+    --gap:18px;
+    color-scheme: dark;
+    --max-width:1100px;
+    --container-pad:24px;
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#eaf2ff;background:linear-gradient(180deg,#041227 0%, #071023 60%);-webkit-font-smoothing:antialiased}
+  .container{max-width:var(--max-width);margin:0 auto;padding:var(--container-pad)}
+  .site-header{position:relative;padding:28px 0 6px}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:54px;height:54px;flex-shrink:0}
+  .site-title{margin:0;font-family:"Playfair Display",serif;font-weight:600;font-size:20px}
+  .site-subtitle{margin:0;color:var(--muted);font-size:13px}
+  .controls{display:flex;gap:10px;align-items:center}
+  .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071023;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+  .btn.mini{padding:6px 10px;font-size:13px}
+  .wave{display:block;width:100%;height:48px;margin-top:8px}
+  
+  /* main content */
+  main.container{padding:20px 0}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);margin-bottom:16px}
+  .lux-heading{font-family:"Playfair Display",serif;margin:0 0 8px 0;font-size:22px}
+  .muted{color:var(--muted)}
+  .quick-stats{display:flex;gap:12px;margin-top:12px}
+  .stat{background:rgba(255,255,255,0.01);padding:10px 14px;border-radius:10px;min-width:90px;text-align:center}
+  .stat-num{display:block;font-size:20px;font-weight:700}
+  .stat-label{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+  
+  /* games list */
+  .game-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .game-item{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02))}
+  .game-left{width:120px;flex-shrink:0}
+  .game-thumb{width:100%;height:100%;object-fit:cover;border-radius:8px}
+  .game-body h3{margin:0 0 6px 0;font-size:16px}
+  .tags{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:999px;font-size:13px;color:var(--muted)}
+  .badge{display:inline-block;background:linear-gradient(90deg,#ffb4b4,#ffe7b4);padding:4px 8px;border-radius:8px;font-size:12px;margin-left:8px}
+  
+  /* gallery */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .thumb{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#071023;display:flex;flex-direction:column;align-items:center}
+  .thumb img{width:100%;height:160px;object-fit:cover;display:block}
+  
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(2,6,23,0.65);opacity:0;pointer-events:none;transition:opacity .22s}
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox-content{max-width:900px;width:100%;max-height:85vh;overflow:hidden;border-radius:12px}
+  .lightbox img{width:100%;height:auto;display:block}
+  .lightbox-close{position:absolute;top:18px;right:18px;background:transparent;border:0;color:white;font-size:20px;cursor:pointer}
+  
+  /* confetti */
+  #confetti-container{position:fixed;inset:0;pointer-events:none;overflow:visible}
+  .confetti{position:absolute;border-radius:2px;animation:confetti-fall 900ms cubic-bezier(.2,.8,.2,1)}
+  @keyframes confetti-fall{from{transform:translateY(-6px) rotate(0deg);opacity:1}to{transform:translateY(220px) rotate(360deg);opacity:0}}
+  
+  /* reductions */
+  @media (max-width:720px){
+    .game-item{flex-direction:column;align-items:center}
+    .game-left{width:100%}
+    .game-thumb{height:180px}
+  }

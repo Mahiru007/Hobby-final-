@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Drawing — My Favourite Hobby (Gallery)</title>
+  <meta name="description" content="A beautiful personal page about drawing with a responsive, uploadable gallery and lightbox." />
+  <style>
+    :root{
+      --bg-1: #f6f7fb;
+      --bg-2: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;        /* primary page text */
+      --muted: #6b7280;       /* secondary/muted text */
+      --accent: #7c5cff;
+      --caption-text: #ffffff; /* text over thumbnail captions / dark overlays */
+      --radius: 14px;
+      --shadow-1: 0 8px 30px rgba(15,23,42,0.06);
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding-bottom:3rem;
+    }
+
+    header{
+      max-width:1100px;
+      margin:2rem auto 1rem;
+      padding:0 1.25rem;
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      align-items:center;
+    }
+    .brand{display:flex;gap:1rem;align-items:center}
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      background:linear-gradient(135deg,#ffd166,#ff7b7b,#b39ddb,#6b5ce6);
+      display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;
+      box-shadow:0 12px 40px rgba(107,92,230,0.12);
+    }
+    h1{font-size:1.4rem;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:0.98rem}
+
+    main{
+      max-width:1100px;
+      margin:0 auto;
+      padding:0 1.25rem;
+      display:grid;
+      gap:1.25rem;
+      grid-template-columns: 1fr 380px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:1.2rem;
+      box-shadow:var(--shadow-1);
+      border:1px solid rgba(15,23,42,0.03);
+      color:var(--text);
+    }
+
+    .hero{
+      padding:1.4rem;
+      display:flex;
+      gap:1rem;
+      flex-direction:column;
+      border-radius:var(--radius);
+    }
+    .hero-row{display:flex;gap:1rem;align-items:center}
+    .avatar{
+      width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,#fff,#f3f4ff);
+      display:grid;place-items:center;font-weight:700;color:var(--accent);
+      box-shadow:0 12px 30px rgba(107,92,230,0.08);
+      border:1px solid rgba(107,92,230,0.07);
+      font-size:1.6rem;
+    }
+    .muted{color:var(--muted);font-size:.98rem}
+
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+    h2{margin:.15rem 0 .65rem 0;font-size:1.05rem}
+
+    /* Gallery styles */
+    .gallery-wrap{margin-top:0.6rem}
+    .gallery-actions{
+      display:flex;
+      gap:.6rem;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:.7rem;
+    }
+    .btn{
+      background:linear-gradient(180deg,var(--accent),#5b45e6);
+      color:#fff;padding:.5rem .75rem;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+      box-shadow:0 10px 30px rgba(92,64,230,0.12);
+      display:inline-flex;gap:.5rem;align-items:center;
+    }
+    .btn.ghost{
+      background:transparent;color:var(--muted);box-shadow:none;border:1px solid rgba(15,23,42,0.06);
+      font-weight:600;
+    }
+    .uploader{
+      display:flex;gap:.6rem;align-items:center;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      border-radius:12px;padding:.6rem;border:1px dashed rgba(15,23,42,0.06);
+      flex:1;
+    }
+    .uploader input[type=file]{display:none}
+    .drop-hint{color:var(--muted);font-size:.95rem}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    .tile{
+      position:relative;
+      border-radius:10px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      transition:transform .22s ease, box-shadow .22s ease;
+      cursor:pointer;
+      border:1px solid rgba(15,23,42,0.04);
+    }
+    .tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,23,42,0.09)}
+    .tile img{display:block;width:100%;height:220px;object-fit:cover;vertical-align:middle}
+
+    /* caption text uses CSS var so it remains legible in both themes */
+    .caption{
+      position:absolute;left:8px;right:8px;bottom:8px;padding:.4rem .6rem;background:linear-gradient(180deg,rgba(0,0,0,0.0),rgba(2,6,23,0.58));
+      color:var(--caption-text);border-radius:8px;font-weight:600;font-size:.95rem;
+      display:flex;justify-content:space-between;align-items:center;gap:.5rem;
+    }
+    .small-muted{font-size:.85rem;color:rgba(255,255,255,0.85);font-weight:600}
+    .tile .meta{
+      display:flex;gap:.35rem;align-items:center;
+    }
+    .tile .meta button{
+      background:rgba(255,255,255,0.12);
+      border:0;
+      color:var(--caption-text);
+      padding:.25rem .45rem;border-radius:8px;cursor:pointer;font-weight:700;
+    }
+
+    /* Right column */
+    .sidebar .card + .card{margin-top:1rem}
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;inset:0;display:none;place-items:center;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.8));
+      z-index:80;padding:1.2rem;
+    }
+    .lightbox.open{display:grid}
+    .lightbox-inner{
+      max-width:1200px;width:100%;max-height:92%;background:transparent;display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:center;
+    }
+    .lightbox-media{
+      background:var(--card);border-radius:12px;padding:12px;display:grid;place-items:center;max-height:92%;
+      box-shadow:0 22px 60px rgba(2,6,23,0.6);
+    }
+    .lightbox-media img{max-width:100%;max-height:80vh;border-radius:8px;display:block}
+    .lightbox-side{
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      border-radius:12px;padding:1rem;
+      box-shadow:0 12px 30px rgba(2,6,23,0.06);
+      color:var(--text); /* uses variable so it stays legible */
+    }
+    .lightbox-controls{display:flex;gap:.6rem;align-items:center;margin-top:.6rem}
+    .icon-btn{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:.5rem;border-radius:10px;cursor:pointer;color:var(--text)}
+    .kbd{background:rgba(15,23,42,0.04);padding:.15rem .45rem;border-radius:6px;font-weight:700}
+    .meta-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      main{grid-template-columns:1fr}
+      .lightbox-inner{grid-template-columns:1fr;overflow:auto}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:repeat(1,1fr)}
+      .tile img{height:180px}
+      .avatar{display:none}
+    }
+
+    /* subtle loading placeholder */
+    .placeholder{
+      display:grid;place-items:center;color:var(--muted);font-weight:700;padding:2rem;border-radius:8px;border:1px dashed rgba(15,23,42,0.03)
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">DR</div>
+      <div>
+        <h1>Drawing — My Favourite Hobby</h1>
+        <p class="lead">A cleaner, more beautiful page with an uploadable gallery for your drawings.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <button class="btn" id="themeBtn" title="Toggle theme">Toggle theme</button>
+      <a class="btn ghost" href="#gallery" style="text-decoration:none">Go to gallery</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero" aria-labelledby="about-heading">
+      <div class="hero-row">
+        <div class="avatar" aria-hidden="true">✏️</div>
+        <div>
+          <h2 id="about-heading">Why I love drawing</h2>
+          <p class="muted">Drawing helps me see the world differently — every sketch is practice and every mistake is a lesson. This page now has a gallery where you can upload your sketches, view them full-screen, and keep them organised.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:.9rem">
+        <div class="section-title">
+          <h2>Quick starter ideas</h2>
+          <span class="muted">10–20 minutes each</span>
+        </div>
+        <ul>
+          <li>Blind contour drawing: sharpen observation by drawing without looking at the paper.</li>
+          <li>Gesture sketching: 30–60s poses to capture movement.</li>
+          <li>Value thumbnail: render three tones to simplify shapes and lighting.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:.9rem">
+        <div class="section-title">
+          <h2>Materials I use</h2>
+          <span class="muted">Simple & affordable</span>
+        </div>
+        <ul class="materials">
+          <li>Mechanical pencil (0.5) and 2B graphite</li>
+          <li>Kneaded eraser, sketchbook (A5/A4)</li>
+          <li>Optional: fineliners, charcoal, blending stump</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card" id="galleryCard">
+        <div class="section-title">
+          <h2 id="gallery">My drawings — Gallery</h2>
+          <span class="muted">Upload, view, download</span>
+        </div>
+
+        <div class="gallery-wrap">
+          <div class="gallery-actions">
+            <label class="uploader" id="dropArea" title="Drag & drop images here or click to choose">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex:0 0 24px" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v9" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 15v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10l5-5 5 5" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="drop-hint">Drop images here or <strong style="color:var(--accent)">browse</strong></span>
+              <input type="file" id="fileInput" accept="image/*" multiple aria-label="Upload drawings">
+            </label>
+
+            <button class="btn ghost" id="exportBtn" title="Export gallery as JSON">Export</button>
+            <input type="file" id="importInput" accept="application/json" style="display:none">
+            <button class="btn ghost" id="importBtn" title="Import gallery JSON">Import</button>
+
+            <button class="btn ghost" id="clearBtn" title="Clear gallery">Clear</button>
+          </div>
+
+          <div id="grid" class="grid" aria-live="polite" aria-label="Gallery grid">
+            <!-- Tiles injected here -->
+          </div>
+
+          <div id="emptyMsg" class="placeholder" style="display:none;margin-top:10px">
+            Your gallery is empty — drop images above to add your drawings.
+          </div>
+        </div>
+      </div>
+
+      <!-- practice plan removed as requested earlier; space kept for future content if you want -->
+    </aside>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-media card" id="lightboxMedia">
+        <img id="lightboxImg" alt="">
+      </div>
+      <div class="lightbox-side" id="lightboxSide">
+        <div>
+          <div class="meta-row">
+            <div>
+              <strong id="lightboxTitle">Title</strong>
+              <div class="muted" id="lightboxInfo" style="margin-top:.35rem;font-size:.95rem">Uploaded: —</div>
+            </div>
+            <div>
+              <button class="icon-btn" id="prevBtn" title="Previous (left arrow)">◀</button>
+              <button class="icon-btn" id="nextBtn" title="Next (right arrow)">▶</button>
+            </div>
+          </div>
+
+          <div style="margin-top:.8rem">
+            <p class="muted">Tips: use ← → to navigate, Esc to close. You can download or delete images here.</p>
+          </div>
+
+          <div class="lightbox-controls" style="margin-top:1rem">
+            <a id="downloadBtn" class="btn" href="#" download>Download</a>
+            <button class="btn ghost" id="deleteBtn">Delete</button>
+            <button class="btn ghost" id="closeLightbox">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="max-width:1100px;margin:2rem auto;text-align:center;color:var(--muted);font-size:.95rem;padding:0 1.25rem">
+    Built for you — drag & drop your drawings into the gallery. Images are stored locally in your browser for privacy. Export to back up.
+  </footer>
+
+  <script>
+    // Theme functions that only change CSS variables (keeps contrast correct)
+    const themeBtn = document.getElementById('themeBtn');
+    let dark = false;
+
+    function applyLightTheme() {
+      document.documentElement.style.setProperty('--bg-1','#f6f7fb');
+      document.documentElement.style.setProperty('--bg-2','#eef2ff');
+      document.documentElement.style.setProperty('--card','#ffffff');
+      document.documentElement.style.setProperty('--text','#0f172a');
+      document.documentElement.style.setProperty('--muted','#6b7280');
+      document.documentElement.style.setProperty('--accent','#7c5cff');
+      document.documentElement.style.setProperty('--caption-text','#ffffff');
+      document.documentElement.style.setProperty('color-scheme','light');
+      // ensure page text inherits updated variable
+      document.body.style.color = getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
+    }
+
+    function applyDarkTheme() {
+      document.documentElement.style.setProperty('--bg-1','#071026');
+      document.documentElement.style.setProperty('--bg-2','#07102a');
+      document.documentElement.style.setProperty('--card','#07102a');
+      document.documentElement.style.setProperty('--text','#e6eef8');
+      document.documentElement.style.setProperty('--muted','#93a2c7');
+      document.documentElement.style.setProperty('--accent','#9b8cff');
+      // caption text remains white for overlays
+      document.documentElement.style.setProperty('--caption-text','#ffffff');
+      document.documentElement.style.setProperty('color-scheme','dark');
+      document.body.style.color = getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
+    }
+
+    applyLightTheme();
+
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      if (dark) applyDarkTheme();
+      else applyLightTheme();
+
+      // Update ghost buttons color (they read --muted)
+      document.querySelectorAll('.btn.ghost').forEach(b=>{
+        b.style.color = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();
+      });
+
+      // Update icon button color (they read --text via CSS)
+      document.querySelectorAll('.icon-btn').forEach(btn=>{
+        btn.style.color = getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
+      });
+    });
+
+    // Gallery data & persistence
+    const STORAGE_KEY = 'drawingGallery_v1';
+    let gallery = []; // {id, src (dataURL), title, createdAt}
+
+    // place-holder SVGs (encoded as data URLs) to start with
+    const placeholders = [
+      {
+        id: cryptoRandomId(),
+        src: svgToDataURL(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='100%' height='100%' fill='#fff'/><g stroke='#111' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='180' cy='340' rx='90' ry='22' /><path d='M120 340 Q180 180 260 260 Q320 320 420 220' /></g></svg>`),
+        title: 'Still life sketch',
+        createdAt: Date.now()
+      },
+      {
+        id: cryptoRandomId(),
+        src: svgToDataURL(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='100%' height='100%' fill='#fff'/><g stroke='#111' stroke-width='8' fill='none'><path d='M60 360 C140 200 260 160 360 260 C430 330 540 120 560 260' /></g></svg>`),
+        title: 'Gesture studies',
+        createdAt: Date.now()
+      },
+      {
+        id: cryptoRandomId(),
+        src: svgToDataURL(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='100%' height='100%' fill='#fff'/><g><rect x='30' y='30' width='140' height='340' fill='#0f172a'/><rect x='220' y='30' width='140' height='340' fill='#475569'/><rect x='410' y='30' width='140' height='340' fill='#cbd5e1'/></g></svg>`),
+        title: 'Value study',
+        createdAt: Date.now()
+      }
+    ];
+
+    // Utils
+    function cryptoRandomId() {
+      return 'id-' + Math.random().toString(36).slice(2, 9);
+    }
+    function svgToDataURL(svg) {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gallery));
+      } catch (e) {
+        console.warn('Could not save gallery to localStorage:', e);
+      }
+    }
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          gallery = JSON.parse(raw);
+        } else {
+          gallery = placeholders.slice(); // initial placeholders
+          save();
+        }
+      } catch (e) {
+        console.warn('Could not load gallery, using placeholders.', e);
+        gallery = placeholders.slice();
+      }
+    }
+
+    // Rendering
+    const grid = document.getElementById('grid');
+    const emptyMsg = document.getElementById('emptyMsg');
+
+    function render() {
+      grid.innerHTML = '';
+      if (!gallery || gallery.length === 0) {
+        emptyMsg.style.display = 'block';
+        return;
+      }
+      emptyMsg.style.display = 'none';
+      gallery.forEach((item, idx) => {
+        const fig = document.createElement('figure');
+        fig.className = 'tile';
+        fig.setAttribute('role','button');
+        fig.setAttribute('tabindex','0');
+        fig.setAttribute('aria-label', item.title || 'Drawing image');
+        fig.dataset.index = idx;
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title || 'Drawing';
+        img.loading = 'lazy';
+
+        const cap = document.createElement('figcaption');
+        cap.className = 'caption';
+        const left = document.createElement('div');
+        left.className = 'small-muted';
+        left.textContent = item.title || 'Untitled';
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const zoomBtn = document.createElement('button');
+        zoomBtn.title = 'Open';
+        zoomBtn.innerHTML = '🔍';
+        zoomBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(Number(fig.dataset.index)); });
+
+        const delBtn = document.createElement('button');
+        delBtn.title = 'Delete';
+        delBtn.innerHTML = '🗑';
+        delBtn.addEventListener('click', (e) => { e.stopPropagation(); removeItem(item.id); });
+
+        meta.appendChild(zoomBtn);
+        meta.appendChild(delBtn);
+
+        cap.appendChild(left);
+        cap.appendChild(meta);
+
+        fig.appendChild(img);
+        fig.appendChild(cap);
+
+        // click / keyboard
+        fig.addEventListener('click', () => openLightbox(Number(fig.dataset.index)));
+        fig.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') openLightbox(Number(fig.dataset.index)); });
+
+        grid.appendChild(fig);
+      });
+    }
+
+    function removeItem(id) {
+      if (!confirm('Delete this image from your gallery? This cannot be undone.')) return;
+      gallery = gallery.filter(i => i.id !== id);
+      save();
+      render();
+    }
+
+    // File handling (drag & drop + browse)
+    const fileInput = document.getElementById('fileInput');
+    const dropArea = document.getElementById('dropArea');
+
+    dropArea.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      handleFiles(files);
+      fileInput.value = '';
+    });
+
+    ['dragenter','dragover'].forEach(evt => {
+      dropArea.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropArea.style.borderColor = 'rgba(124,92,255,0.6)'; });
+    });
+    ['dragleave','drop'].forEach(evt => {
+      dropArea.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropArea.style.borderColor = 'transparent'; });
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+      handleFiles(files);
+    });
+
+    function handleFiles(files) {
+      if (!files.length) return;
+      const images = files.filter(f => f.type && f.type.startsWith('image/'));
+      if (!images.length) return alert('Please upload image files (jpg, png, webp, svg, etc.).');
+
+      const readers = images.map(file => fileToDataURL(file));
+      Promise.all(readers).then(results => {
+        results.forEach((dataURL, i) => {
+          gallery.unshift({
+            id: cryptoRandomId(),
+            src: dataURL,
+            title: images[i].name || 'Drawing',
+            createdAt: Date.now()
+          });
+        });
+        save();
+        render();
+      }).catch(err => {
+        console.error('Failed reading files', err);
+        alert('Could not read one or more files.');
+      });
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxInfo = document.getElementById('lightboxInfo');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+
+    let currentIndex = -1;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const item = gallery[index];
+      if (!item) return;
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title || 'Drawing';
+      lightboxTitle.textContent = item.title || 'Drawing';
+      const date = new Date(item.createdAt || Date.now());
+      lightboxInfo.textContent = 'Added: ' + date.toLocaleString();
+      downloadBtn.href = item.src;
+      downloadBtn.setAttribute('download', (item.title || 'drawing') + '.png');
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+      // focus management
+      closeLightboxBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      currentIndex = -1;
+    }
+
+    function showNext() {
+      if (gallery.length === 0) return;
+      currentIndex = (currentIndex + 1) % gallery.length;
+      openLightbox(currentIndex);
+    }
+    function showPrev() {
+      if (gallery.length === 0) return;
+      currentIndex = (currentIndex - 1 + gallery.length) % gallery.length;
+      openLightbox(currentIndex);
+    }
+
+    prevBtn.addEventListener('click', showPrev);
+    nextBtn.addEventListener('click', showNext);
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    deleteBtn.addEventListener('click', () => {
+      if (currentIndex < 0) return;
+      const id = gallery[currentIndex].id;
+      if (!confirm('Delete this image from your gallery?')) return;
+      gallery.splice(currentIndex, 1);
+      save();
+      render();
+      closeLightbox();
+    });
+
+    // keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'Escape') closeLightbox();
+      }
+    });
+
+    // close lightbox by clicking outside
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Export / Import / Clear
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importInput = document.getElementById('importInput');
+    const clearBtn = document.getElementById('clearBtn');
+
+    exportBtn.addEventListener('click', () => {
+      const dataStr = JSON.stringify(gallery);
+      const blob = new Blob([dataStr], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'drawing-gallery.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid gallery file');
+          // Replace local gallery (ask user)
+          if (!confirm('Importing will replace your current gallery. Continue?')) return;
+          gallery = parsed;
+          save();
+          render();
+          importInput.value = '';
+        } catch (err) {
+          alert('Could not import file: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('Clear the entire gallery? This removes all images stored locally.')) return;
+      gallery = [];
+      save();
+      render();
+    });
+
+    // Initialise
+    load();
+    render();
+
+    // ensure drop area keyboard accessibility
+    dropArea.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') fileInput.click();
+    });
+  </script>
+</body>
+</html>
